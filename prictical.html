@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mo Jamal Khan - Personal Profile</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #dbeafe, #f3e8ff);
+            color: #24324a;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #6d28d9);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: 36px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            background: #ffffff25;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        nav a:hover {
+            background: white;
+            color: #4338ca;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px #24324a18;
+        }
+
+        h2 {
+            color: #4338ca;
+            border-bottom: 2px solid #c4b5fd;
+            padding-bottom: 8px;
+        }
+
+        #intro {
+            text-align: center;
+        }
+
+        .profile-photo {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #7c3aed;
+            box-shadow: 0 4px 12px #7c3aed55;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #4338ca;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #c7d2fe;
+        }
+
+        tbody tr:nth-child(odd) {
+            background: #eef2ff;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f5f3ff;
+        }
+
+        tbody tr:hover {
+            background: #ddd6fe;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .links a {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            text-decoration: none;
+            padding: 8px 14px;
+            margin: 5px;
+            border-radius: 8px;
+        }
+
+        .links a:hover {
+            background: #4338ca;
+            color: white;
+        }
+
+        footer {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 26px;
+            }
+
+            section {
+                padding: 15px;
+            }
+
+            th, td {
+                padding: 8px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Mo Jamal Khan</h1>
+        <nav>
+            <a href="#intro">Introduction</a>
+            <a href="#education">Education</a>
+            <a href="#interests">Interests</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="intro">
+            <h2>Introduction</h2>
+
+            <img src="profile.jpg"
+                 alt="Mo Jamal Khan's profile photo"
+                 class="profile-photo"
+                 width="170" height="170">
+
+            <h3>Mo Jamal Khan</h3>
+
+            <p>Student at Rungta International Skill University.</p>
+            <p>I am interested in Web Development and Programming.</p>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Qualification</th>
+                        <th>Institution</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>University Education</td>
+                        <td>Rungta International Skill University</td>
+                        <td>Studying</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="interests">
+            <h2>My Interests</h2>
+
+            <ul>
+                <li>Web Development</li>
+                <li>Programming</li>
+                <li>Learning New Technologies</li>
+            </ul>
+
+            <h3>Useful Links</h3>
+
+            <div class="links">
+                <a href="https://developer.mozilla.org/"
+                   target="_blank" rel="noopener noreferrer">
+                    MDN Web Docs
+                </a>
+
+                <a href="https://www.freecodecamp.org/"
+                   target="_blank" rel="noopener noreferrer">
+                    freeCodeCamp
+                </a>
+
+                <a href="mailto:your-email@example.com">
+                    Email Me
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mo Jamal Khan | Personal Profile</p>
+    </footer>
+
+</body>
+</html>

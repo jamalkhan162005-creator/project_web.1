@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #e9d5ff);
+            color: #24324a;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 8px 0;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px #312e8125;
+        }
+
+        h2 {
+            text-align: center;
+            color: #4338ca;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 5px;
+            font-weight: bold;
+            color: #3730a3;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #c4b5fd;
+            border-radius: 8px;
+            background: #f8f7ff;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: 2px solid #7c3aed;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 22px;
+            padding: 18px;
+            background: #ecfdf5;
+            border: 1px solid #86efac;
+            border-radius: 12px;
+            color: #166534;
+        }
+
+        #result h3 {
+            margin-top: 0;
+        }
+
+        footer {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                margin: 15px;
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Marks Calculator</h1>
+        <p>Rungta International Skill University</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Enter Student Details</h2>
+
+        <form id="marksForm">
+
+            <label for="name">Student Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter student name" required>
+
+            <label for="maths">Mathematics</label>
+            <input type="number" id="maths" class="marks"
+                   min="0" max="100"
+                   placeholder="Marks out of 100" required>
+
+            <label for="physics">Physics</label>
+            <input type="number" id="physics" class="marks"
+                   min="0" max="100"
+                   placeholder="Marks out of 100" required>
+
+            <label for="english">English</label>
+            <input type="number" id="english" class="marks"
+                   min="0" max="100"
+                   placeholder="Marks out of 100" required>
+
+            <label for="computer">Computer Science</label>
+            <input type="number" id="computer" class="marks"
+                   min="0" max="100"
+                   placeholder="Marks out of 100" required>
+
+            <label for="chemistry">Chemistry</label>
+            <input type="number" id="chemistry" class="marks"
+                   min="0" max="100"
+                   placeholder="Marks out of 100" required>
+
+            <button type="submit" id="calculate">
+                Calculate Result
+            </button>
+
+        </form>
+
+        <section id="result" aria-live="polite" hidden>
+            <h3>Student Result</h3>
+            <p id="studentName"></p>
+            <p id="totalMarks"></p>
+            <p id="percentage"></p>
+            <p id="grade"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Created by Mo Jamal Khan</p>
+    </footer>
+
+    <script>
+        function calculateMarks(marks) {
+            let total = 0;
+
+            for (let i = 0; i < marks.length; i++) {
+                total += marks[i];
+            }
+
+            let percentage = total / (marks.length * 100) * 100;
+            let grade;
+
+            if (percentage >= 90) {
+                grade = "A+";
+            } else if (percentage >= 80) {
+                grade = "A";
+            } else if (percentage >= 70) {
+                grade = "B";
+            } else if (percentage >= 60) {
+                grade = "C";
+            } else if (percentage >= 40) {
+                grade = "D";
+            } else {
+                grade = "F";
+            }
+
+            return { total, percentage, grade };
+        }
+
+        const form = document.getElementById("marksForm");
+        const result = document.getElementById("result");
+
+        function showResult() {
+            result.hidden = true;
+
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const name = document.getElementById("name")
+                                 .value.trim();
+
+            const marks = Array.from(
+                document.querySelectorAll(".marks"),
+                input => Number(input.value)
+            );
+
+            if (!name || marks.some(m =>
+                !Number.isFinite(m) || m < 0 || m > 100
+            )) {
+                alert("Enter a name and marks between 0 and 100.");
+                return;
+            }
+
+            const data = calculateMarks(marks);
+
+            document.getElementById("studentName").textContent =
+                "Name: " + name;
+
+            document.getElementById("totalMarks").textContent =
+                "Total Marks: " + data.total + " / 500";
+
+            document.getElementById("percentage").textContent =
+                "Percentage: " + data.percentage.toFixed(2) + "%";
+
+            document.getElementById("grade").textContent =
+                "Grade: " + data.grade;
+
+            result.hidden = false;
+        }
+
+        document.getElementById("calculate")
+            .addEventListener("click", function(event) {
+                event.preventDefault();
+                showResult();
+            });
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            showResult();
+        });
+
+        form.addEventListener("input", function() {
+            result.hidden = true;
+        });
+    </script>
+
+</body>
+</html>

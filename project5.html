@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mo Jamal Khan - Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #f3e8ff);
+            color: #24324a;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: white;
+            background: #ffffff30;
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background: white;
+            color: #4338ca;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px #312e8125;
+        }
+
+        h2 {
+            color: #4338ca;
+            border-bottom: 2px solid #c4b5fd;
+            padding-bottom: 8px;
+        }
+
+        #home {
+            text-align: center;
+        }
+
+        .profile {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 5px solid #7c3aed;
+            object-fit: cover;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skills span {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background: #eef2ff;
+            color: #24324a;
+            padding: 18px;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card h3 {
+            color: #4338ca;
+        }
+
+        button, .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .button:hover {
+            background: #4338ca;
+        }
+
+        #themeButton {
+            display: block;
+            margin: 15px auto;
+        }
+
+        footer {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        body.dark {
+            background: #111827;
+            color: #f1f5f9;
+        }
+
+        body.dark section {
+            background: #1f2937;
+        }
+
+        body.dark h2 {
+            color: #c4b5fd;
+        }
+
+        @media (max-width: 650px) {
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+
+            section {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Mo Jamal Khan</h1>
+        <p>Student | Web Development</p>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Introduction -->
+        <section id="home">
+
+            <svg class="profile" viewBox="0 0 150 150"
+                 role="img" aria-label="Profile avatar">
+                <rect width="150" height="150" fill="#ddd6fe"/>
+                <circle cx="75" cy="50" r="28" fill="#6d28d9"/>
+                <path d="M15 150 Q15 87 75 87 Q135 87 135 150"
+                      fill="#4338ca"/>
+            </svg>
+
+            <h2>About Me</h2>
+
+            <h3>Mo Jamal Khan</h3>
+
+            <p>I am a student at Rungta International Skill University.</p>
+
+            <p>I am interested in Web Development and Programming.</p>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2>My Skills</h2>
+
+            <div class="skills">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2>My Projects</h2>
+
+            <div class="projects">
+
+                <article class="card">
+                    <h3>Personal Profile</h3>
+                    <p>A personal profile webpage using HTML and CSS.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Product Showcase</h3>
+                    <p>A responsive product website using CSS.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Marks Calculator</h3>
+                    <p>A student result calculator using JavaScript.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2>Contact Me</h2>
+
+            <p>Name: Mo Jamal Khan</p>
+
+            <p>University: Rungta International Skill University</p>
+
+            <a class="button" href="mailto:your-email@example.com">
+                Send Email
+            </a>
+        </section>
+
+    </main>
+
+    <button id="themeButton" type="button" aria-pressed="false">
+        Dark Mode
+    </button>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Mo Jamal Khan</p>
+        <p>Personal Portfolio</p>
+    </footer>
+
+    <script>
+        // Display current year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // Dark and Light Mode
+        const themeButton = document.getElementById("themeButton");
+
+        themeButton.addEventListener("click", function () {
+            const dark = document.body.classList.toggle("dark");
+
+            themeButton.textContent = dark
+                ? "Light Mode"
+                : "Dark Mode";
+
+            themeButton.setAttribute("aria-pressed", String(dark));
+        });
+    </script>
+
+</body>
+</html>
